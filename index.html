@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="html-root">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Sa3doon">
+<meta name="theme-color" content="#080808">
+<title>Sa3doon - سعدون</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #e8003a;
+    --red-dark: #9b0027;
+    --red-glow: rgba(232,0,58,0.3);
+    --black: #080808;
+    --dark: #111111;
+    --card: #181818;
+    --border: #2a2a2a;
+    --text: #f0f0f0;
+    --muted: #888;
+    /* Exercise muscle colors */
+    --c-chest: #e8003a;
+    --c-back: #3a8eff;
+    --c-shoulder: #a855f7;
+    --c-biceps: #22d3ee;
+    --c-triceps: #f97316;
+    --c-legs: #22c55e;
+    --c-abs: #eab308;
+    --c-cardio: #ec4899;
+    --c-other: #94a3b8;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: 'Cairo', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  /* HEADER */
+  .header {
+    background: var(--dark);
+    border-bottom: 2px solid var(--red);
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 20px var(--red-glow);
+  }
+  .logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.9rem; color: var(--red); letter-spacing: 3px; text-shadow: 0 0 20px var(--red-glow); }
+  .logo span { color: var(--text); }
+  .lang-btn {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .lang-btn:hover { border-color: var(--red); color: var(--red); }
+  /* TABS */
+  .tabs {
+    display: flex;
+    background: var(--dark);
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    padding: 13px 16px;
+    cursor: pointer;
+    white-space: nowrap;
+    color: var(--muted);
+    font-weight: 700;
+    font-size: 0.82rem;
+    border-bottom: 3px solid transparent;
+    transition: all 0.25s;
+    user-select: none;
+  }
+  .tab.active { color: var(--red); border-bottom-color: var(--red); background: rgba(232,0,58,0.07); }
+  .tab:hover { color: var(--text); }
+  /* PAGE */
+  .page { display: none; padding: 16px; animation: fadeIn 0.3s ease; }
+  .page.active { display: block; }
+  @keyframes fadeIn { from { opacity:0; transform: translateY(8px); } to { opacity:1; transform: translateY(0); } }
+  /* CARDS */
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+  .card-title { font-size: 0.95rem; font-weight: 900; color: var(--red); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+  /* INPUTS */
+  input, select, textarea {
+    background: var(--dark);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    padding: 10px 12px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.88rem;
+    width: 100%;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--red); box-shadow: 0 0 0 2px var(--red-glow); }
+  select option { background: var(--dark); }
+  /* BUTTONS */
+  .btn { padding: 10px 18px; border-radius: 8px; border: none; cursor: pointer; font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 0.88rem; transition: all 0.2s; }
+  .btn-red { background: var(--red); color: white; }
+  .btn-red:hover { background: var(--red-dark); transform: translateY(-1px); box-shadow: 0 4px 15px var(--red-glow); }
+  .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--muted); }
+  .btn-outline:hover { border-color: var(--red); color: var(--red); }
+  .btn-danger { background: transparent; border: 1px solid #444; color: #ff4444; padding: 5px 10px; font-size: 0.78rem; }
+  .btn-danger:hover { background: rgba(255,68,68,0.1); }
+  .btn-green { background: #16a34a; color: white; }
+  .btn-green:hover { background: #15803d; }
+  /* FORM */
+  .form-row { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+  .form-row > * { flex: 1; min-width: 100px; }
+  .form-label { font-size: 0.75rem; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+  /* EXERCISE ITEM */
+  .exercise-item { background: var(--dark); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 10px; transition: border-color 0.2s; }
+  .exercise-item:hover { border-color: var(--red); }
+  .exercise-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
+  .exercise-name { font-weight: 900; font-size: 0.95rem; color: var(--text); }
+  .exercise-meta { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+  .sets-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: 6px; margin-top: 8px; }
+  .set-box { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 7px 8px; text-align: center; font-size: 0.78rem; }
+  .set-box .set-num { color: var(--red); font-weight: 700; font-size: 0.68rem; }
+  .set-box .set-val { font-weight: 700; margin-top: 2px; }
+  .badge { background: var(--red); color: white; border-radius: 6px; padding: 2px 8px; font-size: 0.68rem; font-weight: 700; }
+  /* STATS */
+  .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+  .stat-box { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px 8px; text-align: center; }
+  .stat-val { font-family: 'Bebas Neue', sans-serif; font-size: 1.7rem; color: var(--red); line-height: 1; }
+  .stat-label { font-size: 0.68rem; color: var(--muted); margin-top: 3px; font-weight: 600; }
+  /* NUTRITION */
+  .macro-bar-wrap { margin-bottom: 10px; }
+  .macro-label-row { display: flex; justify-content: space-between; font-size: 0.75rem; margin-bottom: 4px; }
+  .macro-bar { height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; }
+  .macro-fill { height: 100%; border-radius: 4px; transition: width 0.5s ease; }
+  .fill-red { background: var(--red); }
+  .fill-blue { background: #3a8eff; }
+  .fill-yellow { background: #f0b800; }
+  /* FOOD */
+  .food-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: var(--dark); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 8px; }
+  .food-name { font-weight: 700; font-size: 0.88rem; }
+  .food-cals { color: var(--red); font-weight: 900; font-size: 0.88rem; }
+  .food-macros { font-size: 0.68rem; color: var(--muted); margin-top: 2px; }
+  /* CALORIE RING */
+  .cal-ring-wrap { display: flex; align-items: center; justify-content: center; margin: 10px 0; position: relative; }
+  .cal-ring-wrap svg { transform: rotate(-90deg); }
+  .cal-ring-center { position: absolute; text-align: center; }
+  .cal-big { font-family: 'Bebas Neue', sans-serif; font-size: 1.9rem; color: var(--red); line-height: 1; }
+  .cal-small { font-size: 0.68rem; color: var(--muted); }
+  /* HOME */
+  .home-hero { background: linear-gradient(135deg, var(--dark) 0%, #1a0008 100%); border: 1px solid var(--red); border-radius: 14px; padding: 22px 18px; margin-bottom: 14px; text-align: center; box-shadow: 0 0 30px var(--red-glow); }
+  .home-hero h1 { font-family: 'Bebas Neue', sans-serif; font-size: 2.8rem; color: var(--red); letter-spacing: 4px; }
+  .home-hero p { color: var(--muted); font-size: 0.88rem; margin-top: 4px; }
+  .section-title { font-size: 0.75rem; font-weight: 900; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; }
+  /* MODAL */
+  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 200; align-items: flex-end; justify-content: center; padding: 16px; }
+  .modal-overlay.open { display: flex; }
+  .modal { background: var(--card); border: 1px solid var(--border); border-top: 3px solid var(--red); border-radius: 16px 16px 12px 12px; padding: 20px; width: 100%; max-width: 500px; animation: slideUp 0.3s ease; max-height: 88vh; overflow-y: auto; }
+  @keyframes slideUp { from { transform: translateY(40px); opacity:0; } to { transform: translateY(0); opacity:1; } }
+  .modal-title { font-weight: 900; font-size: 1.05rem; color: var(--red); margin-bottom: 14px; }
+  .modal-actions { display: flex; gap: 10px; margin-top: 14px; }
+  .modal-actions .btn { flex: 1; }
+  /* MUSCLE TAG COLORS */
+  .muscle-tag { display: inline-block; border-radius: 4px; padding: 2px 7px; font-size: 0.68rem; font-weight: 700; margin-top: 4px; }
+  .mt-chest { background: rgba(232,0,58,0.18); border: 1px solid var(--c-chest); color: var(--c-chest); }
+  .mt-back { background: rgba(58,142,255,0.18); border: 1px solid var(--c-back); color: var(--c-back); }
+  .mt-shoulder { background: rgba(168,85,247,0.18); border: 1px solid var(--c-shoulder); color: var(--c-shoulder); }
+  .mt-biceps { background: rgba(34,211,238,0.18); border: 1px solid var(--c-biceps); color: var(--c-biceps); }
+  .mt-triceps { background: rgba(249,115,22,0.18); border: 1px solid var(--c-triceps); color: var(--c-triceps); }
+  .mt-legs { background: rgba(34,197,94,0.18); border: 1px solid var(--c-legs); color: var(--c-legs); }
+  .mt-abs { background: rgba(234,179,8,0.18); border: 1px solid var(--c-abs); color: var(--c-abs); }
+  .mt-cardio { background: rgba(236,72,153,0.18); border: 1px solid var(--c-cardio); color: var(--c-cardio); }
+  .mt-other { background: rgba(148,163,184,0.18); border: 1px solid var(--c-other); color: var(--c-other); }
+  /* exercise item left border color */
+  .exercise-item[data-muscle="chest"] { border-left: 3px solid var(--c-chest); }
+  .exercise-item[data-muscle="back"] { border-left: 3px solid var(--c-back); }
+  .exercise-item[data-muscle="shoulder"] { border-left: 3px solid var(--c-shoulder); }
+  .exercise-item[data-muscle="biceps"] { border-left: 3px solid var(--c-biceps); }
+  .exercise-item[data-muscle="triceps"] { border-left: 3px solid var(--c-triceps); }
+  .exercise-item[data-muscle="legs"] { border-left: 3px solid var(--c-legs); }
+  .exercise-item[data-muscle="abs"] { border-left: 3px solid var(--c-abs); }
+  .exercise-item[data-muscle="cardio"] { border-left: 3px solid var(--c-cardio); }
+  /* DIVIDER */
+  .divider { height: 1px; background: var(--border); margin: 14px 0; }
+  /* EMPTY */
+  .empty { text-align: center; padding: 36px 20px; color: var(--muted); }
+  .empty-icon { font-size: 2.5rem; margin-bottom: 10px; }
+  /* SESSION */
+  .session-block { background: var(--dark); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 10px; }
+  .session-date { font-size: 0.72rem; color: var(--muted); margin-bottom: 8px; }
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--dark); }
+  ::-webkit-scrollbar-thumb { background: var(--red-dark); border-radius: 2px; }
+  /* FOOD DATABASE */
+  .food-db-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
+  .food-db-item { background: var(--dark); border: 1px solid var(--border); border-radius: 8px; padding: 10px; cursor: pointer; transition: all 0.2s; text-align: center; }
+  .food-db-item:hover { border-color: var(--red); background: rgba(232,0,58,0.07); }
+  .food-db-icon { font-size: 1.6rem; margin-bottom: 4px; }
+  .food-db-name { font-size: 0.78rem; font-weight: 700; }
+  .food-db-cal { font-size: 0.68rem; color: var(--red); margin-top: 2px; }
+  /* CALORIE CALCULATOR */
+  .calc-result { background: linear-gradient(135deg, #1a0008, var(--dark)); border: 1px solid var(--red); border-radius: 10px; padding: 16px; margin-top: 12px; text-align: center; }
+  .calc-big { font-family: 'Bebas Neue', sans-serif; font-size: 3rem; color: var(--red); }
+  .calc-label { font-size: 0.8rem; color: var(--muted); }
+  .calc-goals-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-top: 12px; }
+  .calc-goal-box { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 10px 6px; text-align: center; }
+  .calc-goal-val { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; }
+  .calc-goal-label { font-size: 0.62rem; color: var(--muted); }
+  /* INSTALL BANNER */
+  .install-banner { background: linear-gradient(135deg, #0f172a, #1e1b4b); border: 1px solid #6366f1; border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+  .install-banner h3 { color: #818cf8; font-size: 0.95rem; margin-bottom: 8px; }
+  .install-banner p { font-size: 0.78rem; color: var(--muted); line-height: 1.6; }
+  .install-steps { list-style: none; margin-top: 10px; }
+  .install-steps li { font-size: 0.78rem; color: var(--text); padding: 6px 0; border-bottom: 1px solid var(--border); display: flex; gap: 8px; align-items: flex-start; }
+  .install-steps li:last-child { border: none; }
+  .step-num { background: #6366f1; color: white; border-radius: 50%; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; font-size: 0.68rem; font-weight: 900; flex-shrink: 0; margin-top: 1px; }
+  /* LTR support */
+  [dir="ltr"] .exercise-item[data-muscle="chest"] { border-left: none; border-right: 3px solid var(--c-chest); }
+  [dir="ltr"] .exercise-item[data-muscle="back"] { border-left: none; border-right: 3px solid var(--c-back); }
+  [dir="ltr"] .exercise-item[data-muscle="shoulder"] { border-left: none; border-right: 3px solid var(--c-shoulder); }
+  [dir="ltr"] .exercise-item[data-muscle="biceps"] { border-left: none; border-right: 3px solid var(--c-biceps); }
+  [dir="ltr"] .exercise-item[data-muscle="triceps"] { border-left: none; border-right: 3px solid var(--c-triceps); }
+  [dir="ltr"] .exercise-item[data-muscle="legs"] { border-left: none; border-right: 3px solid var(--c-legs); }
+  [dir="ltr"] .exercise-item[data-muscle="abs"] { border-left: none; border-right: 3px solid var(--c-abs); }
+  [dir="ltr"] .exercise-item[data-muscle="cardio"] { border-left: none; border-right: 3px solid var(--c-cardio); }
+  /* search food input */
+  .food-search-wrap { position: relative; margin-bottom: 10px; }
+  .food-search-results { background: var(--card); border: 1px solid var(--red); border-radius: 8px; margin-top: 4px; max-height: 200px; overflow-y: auto; display: none; }
+  .food-search-results.open { display: block; }
+  .food-search-result-item { padding: 10px 12px; cursor: pointer; border-bottom: 1px solid var(--border); font-size: 0.82rem; display: flex; justify-content: space-between; align-items: center; }
+  .food-search-result-item:hover { background: rgba(232,0,58,0.1); }
+  .food-search-result-item:last-child { border: none; }
+  /* Tab icons color */
+  .tab-icon { margin-inline-end: 4px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo">Sa<span>3</span>doon</div>
+  <button class="lang-btn" onclick="toggleLang()" id="lang-toggle">EN</button>
+</div>
+
+<div class="tabs" id="main-tabs">
+  <div class="tab active" onclick="showPage('home')" data-ar="🏠 الرئيسية" data-en="🏠 Home">🏠 الرئيسية</div>
+  <div class="tab" onclick="showPage('exercises')" data-ar="🏋️ التمارين" data-en="🏋️ Exercises">🏋️ التمارين</div>
+  <div class="tab" onclick="showPage('log')" data-ar="📋 التسجيل" data-en="📋 Log">📋 التسجيل</div>
+  <div class="tab" onclick="showPage('nutrition')" data-ar="🥗 التغذية" data-en="🥗 Nutrition">🥗 التغذية</div>
+  <div class="tab" onclick="showPage('calculator')" data-ar="🔥 حاسبة" data-en="🔥 Calculator">🔥 حاسبة</div>
+  <div class="tab" onclick="showPage('history')" data-ar="📈 السجل" data-en="📈 History">📈 السجل</div>
+  <div class="tab" onclick="showPage('install')" data-ar="📲 تثبيت" data-en="📲 Install">📲 تثبيت</div>
+</div>
+
+<!-- HOME -->
+<div id="page-home" class="page active">
+  <div class="home-hero">
+    <h1>SA3DOON</h1>
+    <p id="hero-sub">سجّل، تابع، تطور 💪</p>
+  </div>
+  <div class="stats-row" id="home-stats">
+    <div class="stat-box">
+      <div class="stat-val" id="stat-exercises">0</div>
+      <div class="stat-label" data-ar="تمرين" data-en="Exercises">تمرين</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-val" id="stat-sessions">0</div>
+      <div class="stat-label" data-ar="جلسة" data-en="Sessions">جلسة</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-val" id="stat-cals">0</div>
+      <div class="stat-label" data-ar="سعرة اليوم" data-en="Today kcal">سعرة اليوم</div>
+    </div>
+  </div>
+  <div class="section-title" id="lbl-last-session">آخر جلسة</div>
+  <div id="home-last-session">
+    <div class="empty"><div class="empty-icon">🏋️</div><div id="lbl-no-sessions">مفيش جلسات لسه</div></div>
+  </div>
+  <div style="margin-top:14px;">
+    <button class="btn btn-red" style="width:100%;font-size:1rem;padding:13px;" onclick="showPage('log')" id="btn-start-session">+ ابدأ جلسة جديدة</button>
+  </div>
+</div>
+
+<!-- EXERCISES -->
+<div id="page-exercises" class="page">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+    <div style="font-weight:900;font-size:1.05rem;" id="lbl-exercise-lib">مكتبة التمارين</div>
+    <button class="btn btn-red" onclick="openAddExercise()" id="btn-add-ex">+ إضافة</button>
+  </div>
+  <div style="margin-bottom:10px;">
+    <input type="text" id="exercise-search" placeholder="ابحث عن تمرين..." oninput="renderExercises()" data-ar-placeholder="ابحث عن تمرين..." data-en-placeholder="Search exercise...">
+  </div>
+  <div style="margin-bottom:10px;">
+    <select id="muscle-filter" onchange="renderExercises()">
+      <option value="" data-ar="كل العضلات" data-en="All Muscles">كل العضلات</option>
+      <option value="chest" data-ar="صدر" data-en="Chest">صدر</option>
+      <option value="back" data-ar="ظهر" data-en="Back">ظهر</option>
+      <option value="shoulder" data-ar="أكتاف" data-en="Shoulders">أكتاف</option>
+      <option value="biceps" data-ar="بايسبس" data-en="Biceps">بايسبس</option>
+      <option value="triceps" data-ar="ترايسبس" data-en="Triceps">ترايسبس</option>
+      <option value="legs" data-ar="أرجل" data-en="Legs">أرجل</option>
+      <option value="abs" data-ar="بطن" data-en="Abs">بطن</option>
+      <option value="cardio" data-ar="كارديو" data-en="Cardio">كارديو</option>
+    </select>
+  </div>
+  <div id="exercises-list"></div>
+</div>
+
+<!-- LOG -->
+<div id="page-log" class="page">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+    <div style="font-weight:900;font-size:1.05rem;" id="lbl-today-session">جلسة اليوم</div>
+    <div id="log-date" style="font-size:0.78rem;color:var(--muted);"></div>
+  </div>
+  <div class="card">
+    <div class="card-title" id="lbl-add-to-session">➕ إضافة تمرين للجلسة</div>
+    <div class="form-row">
+      <div>
+        <div class="form-label" id="lbl-choose-ex">اختر تمرين</div>
+        <select id="log-exercise-select"><option value="">-- اختر --</option></select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div>
+        <div class="form-label" id="lbl-sets">عدد السيتات</div>
+        <input type="number" id="log-sets" placeholder="3" min="1" max="20" value="3">
+      </div>
+      <div>
+        <div class="form-label" id="lbl-reps">عدد الرابس</div>
+        <input type="number" id="log-reps" placeholder="10" min="1" max="100" value="10">
+      </div>
+      <div>
+        <div class="form-label" id="lbl-weight-kg">الوزن (كجم)</div>
+        <input type="number" id="log-weight" placeholder="0" min="0" step="0.5" value="0">
+      </div>
+    </div>
+    <button class="btn btn-red" onclick="addLogEntry()" style="width:100%;" id="btn-add-log">أضف للجلسة</button>
+  </div>
+  <div id="today-log-list"></div>
+  <div id="log-save-btn" style="display:none;margin-top:8px;">
+    <button class="btn btn-red" style="width:100%;padding:13px;" onclick="saveSession()" id="btn-save-session">💾 حفظ الجلسة</button>
+  </div>
+</div>
+
+<!-- NUTRITION -->
+<div id="page-nutrition" class="page">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+    <div style="font-weight:900;font-size:1.05rem;" id="lbl-nutrition">النظام الغذائي</div>
+    <button class="btn btn-red" onclick="openAddFood()" id="btn-add-food">+ أكل</button>
+  </div>
+  <div class="card" style="text-align:center;">
+    <div class="card-title" style="justify-content:center;" id="lbl-today-cals">🔥 سعرات اليوم</div>
+    <div class="cal-ring-wrap">
+      <svg width="130" height="130" viewBox="0 0 130 130">
+        <circle cx="65" cy="65" r="54" fill="none" stroke="#2a2a2a" stroke-width="11"/>
+        <circle id="cal-circle" cx="65" cy="65" r="54" fill="none" stroke="#e8003a" stroke-width="11"
+          stroke-dasharray="339.3" stroke-dashoffset="339.3"
+          stroke-linecap="round" style="transition:stroke-dashoffset 0.7s ease;"/>
+      </svg>
+      <div class="cal-ring-center">
+        <div class="cal-big" id="cal-consumed">0</div>
+        <div class="cal-small" id="lbl-of">من <span id="cal-goal">2000</span></div>
+      </div>
+    </div>
+    <div style="display:flex;gap:14px;justify-content:center;margin-top:6px;font-size:0.78rem;">
+      <div><span style="color:var(--muted);" id="lbl-remain">متبقي: </span><span id="cal-remain" style="color:var(--text);font-weight:700;">2000</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title" id="lbl-macros">📊 الماكروز</div>
+    <div class="macro-bar-wrap">
+      <div class="macro-label-row"><span id="lbl-protein">بروتين</span><span id="macro-p" style="color:var(--red);">0 g</span></div>
+      <div class="macro-bar"><div class="macro-fill fill-red" id="bar-p" style="width:0%"></div></div>
+    </div>
+    <div class="macro-bar-wrap">
+      <div class="macro-label-row"><span id="lbl-carbs">كارب</span><span id="macro-c" style="color:#3a8eff;">0 g</span></div>
+      <div class="macro-bar"><div class="macro-fill fill-blue" id="bar-c" style="width:0%"></div></div>
+    </div>
+    <div class="macro-bar-wrap">
+      <div class="macro-label-row"><span id="lbl-fat">دهون</span><span id="macro-f" style="color:#f0b800;">0 g</span></div>
+      <div class="macro-bar"><div class="macro-fill fill-yellow" id="bar-f" style="width:0%"></div></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title" id="lbl-cal-goal-card">🎯 تحديد الهدف</div>
+    <div class="form-row">
+      <div>
+        <div class="form-label" id="lbl-cal-goal-input">هدف السعرات</div>
+        <input type="number" id="cal-goal-input" placeholder="2000" value="2000" min="500" max="10000">
+      </div>
+    </div>
+    <button class="btn btn-red" onclick="saveCalGoal()" style="width:100%;margin-top:8px;" id="btn-update-goal">تحديث الهدف</button>
+  </div>
+  <div class="section-title" id="lbl-today-food">ما أكلته اليوم</div>
+  <div id="food-log-list">
+    <div class="empty"><div class="empty-icon">🍽️</div><div id="lbl-no-food">مفيش أكل مسجل</div></div>
+  </div>
+</div>
+
+<!-- CALORIE CALCULATOR -->
+<div id="page-calculator" class="page">
+  <div style="font-weight:900;font-size:1.05rem;margin-bottom:14px;" id="lbl-cal-calc">🔥 حاسبة السعرات الحرارية</div>
+
+  <div class="card">
+    <div class="card-title" id="lbl-your-info">📋 بياناتك</div>
+    <div class="form-row">
+      <div>
+        <div class="form-label" id="lbl-calc-age">العمر</div>
+        <input type="number" id="calc-age" placeholder="25" min="10" max="100">
+      </div>
+      <div>
+        <div class="form-label" id="lbl-calc-gender">الجنس</div>
+        <select id="calc-gender">
+          <option value="male" data-ar="ذكر" data-en="Male">ذكر</option>
+          <option value="female" data-ar="أنثى" data-en="Female">أنثى</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div>
+        <div class="form-label" id="lbl-calc-height">الطول (سم)</div>
+        <input type="number" id="calc-height" placeholder="175" min="100" max="250">
+      </div>
+      <div>
+        <div class="form-label" id="lbl-calc-weight">الوزن (كجم)</div>
+        <input type="number" id="calc-weight" placeholder="75" min="30" max="300">
+      </div>
+    </div>
+    <div style="margin-bottom:10px;">
+      <div class="form-label" id="lbl-calc-activity">مستوى النشاط</div>
+      <select id="calc-activity">
+        <option value="1.2" data-ar="جالس (قليل الحركة)" data-en="Sedentary (little/no exercise)">جالس (قليل الحركة)</option>
+        <option value="1.375" data-ar="خفيف (1-3 أيام/أسبوع)" data-en="Light (1-3 days/week)">خفيف (1-3 أيام/أسبوع)</option>
+        <option value="1.55" data-ar="متوسط (3-5 أيام/أسبوع)" data-en="Moderate (3-5 days/week)">متوسط (3-5 أيام/أسبوع)</option>
+        <option value="1.725" data-ar="نشيط (6-7 أيام/أسبوع)" data-en="Active (6-7 days/week)">نشيط (6-7 أيام/أسبوع)</option>
+        <option value="1.9" data-ar="رياضي محترف" data-en="Very Active (athlete)">رياضي محترف</option>
+      </select>
+    </div>
+    <div style="margin-bottom:10px;">
+      <div class="form-label" id="lbl-calc-goal">هدفك</div>
+      <select id="calc-goal-type">
+        <option value="maintain" data-ar="الحفاظ على الوزن" data-en="Maintain Weight">الحفاظ على الوزن</option>
+        <option value="lose" data-ar="خسارة وزن" data-en="Lose Weight">خسارة وزن</option>
+        <option value="gain" data-ar="زيادة وزن / كتلة عضلية" data-en="Gain Weight / Muscle">زيادة وزن / كتلة عضلية</option>
+      </select>
+    </div>
+    <button class="btn btn-red" style="width:100%;" onclick="calculateCalories()" id="btn-calc">احسب السعرات 🔥</button>
+  </div>
+
+  <div id="calc-result-section" style="display:none;">
+    <div class="calc-result">
+      <div class="calc-label" id="lbl-bmr-result">معدل الأيض الأساسي (BMR)</div>
+      <div class="calc-big" id="res-bmr">0</div>
+      <div class="calc-label" style="margin-top:4px;" id="lbl-tdee-result">إجمالي السعرات اليومية (TDEE)</div>
+      <div class="calc-big" id="res-tdee">0</div>
+      <div style="font-size:0.72rem;color:var(--muted);margin-top:6px;" id="lbl-kcal-day">سعرة حرارية / يوم</div>
+    </div>
+    <div class="calc-goals-grid">
+      <div class="calc-goal-box">
+        <div class="calc-goal-val" id="res-lose" style="color:#3a8eff;"></div>
+        <div class="calc-goal-label" id="lbl-lose">خسارة وزن</div>
+      </div>
+      <div class="calc-goal-box">
+        <div class="calc-goal-val" id="res-maintain" style="color:var(--red);"></div>
+        <div class="calc-goal-label" id="lbl-maintain">ثبات الوزن</div>
+      </div>
+      <div class="calc-goal-box">
+        <div class="calc-goal-val" id="res-gain" style="color:#22c55e;"></div>
+        <div class="calc-goal-label" id="lbl-gain">زيادة وزن</div>
+      </div>
+    </div>
+    <div style="margin-top:12px;">
+      <div class="card-title" id="lbl-macro-split">📊 توزيع الماكروز الموصى به</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+        <div class="stat-box"><div class="stat-val" id="res-m-protein" style="font-size:1.2rem;color:#e8003a;"></div><div class="stat-label" id="lbl-m-protein">بروتين (جم)</div></div>
+        <div class="stat-box"><div class="stat-val" id="res-m-carbs" style="font-size:1.2rem;color:#3a8eff;"></div><div class="stat-label" id="lbl-m-carbs">كارب (جم)</div></div>
+        <div class="stat-box"><div class="stat-val" id="res-m-fat" style="font-size:1.2rem;color:#f0b800;"></div><div class="stat-label" id="lbl-m-fat">دهون (جم)</div></div>
+      </div>
+    </div>
+    <div style="margin-top:12px;">
+      <button class="btn btn-green" style="width:100%;" onclick="applyCalToGoal()" id="btn-apply-goal">✅ تطبيق على هدف التغذية</button>
+    </div>
+  </div>
+</div>
+
+<!-- HISTORY -->
+<div id="page-history" class="page">
+  <div style="font-weight:900;font-size:1.05rem;margin-bottom:14px;" id="lbl-history-title">السجل والتاريخ</div>
+  <div class="stats-row">
+    <div class="stat-box">
+      <div class="stat-val" id="hist-total-sessions">0</div>
+      <div class="stat-label" id="lbl-h-sessions">جلسة</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-val" id="hist-total-exercises">0</div>
+      <div class="stat-label" id="lbl-h-exercises">تمرين</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-val" id="hist-max-weight">0</div>
+      <div class="stat-label" id="lbl-h-maxweight">أعلى وزن</div>
+    </div>
+  </div>
+  <div id="history-list">
+    <div class="empty"><div class="empty-icon">📊</div><div id="lbl-no-history">مفيش سجل لسه</div></div>
+  </div>
+</div>
+
+<!-- INSTALL -->
+<div id="page-install" class="page">
+  <div style="font-weight:900;font-size:1.05rem;margin-bottom:14px;" id="lbl-install-title">📲 تثبيت التطبيق</div>
+
+  <div id="pwa-install-prompt" style="display:none;margin-bottom:14px;">
+    <button class="btn btn-red" style="width:100%;padding:14px;font-size:1rem;" onclick="installPWA()" id="btn-pwa-install">📲 تثبيت التطبيق الآن</button>
+  </div>
+
+  <div class="install-banner">
+    <h3>🤖 Android — تثبيت كـ APK / PWA</h3>
+    <ul class="install-steps">
+      <li><div class="step-num">1</div><span id="android-step1">افتح الموقع في Chrome على الموبايل</span></li>
+      <li><div class="step-num">2</div><span id="android-step2">اضغط على النقاط الثلاث ⋮ في الكوشة</span></li>
+      <li><div class="step-num">3</div><span id="android-step3">اختار "إضافة إلى الشاشة الرئيسية"</span></li>
+      <li><div class="step-num">4</div><span id="android-step4">التطبيق هيتنزل على شاشتك زي أي APK تمام! ✅</span></li>
+    </ul>
+  </div>
+
+  <div class="install-banner" style="border-color:#64748b;">
+    <h3 style="color:#94a3b8;">🍎 iPhone — تثبيت PWA</h3>
+    <ul class="install-steps">
+      <li><div class="step-num" style="background:#64748b;">1</div><span id="ios-step1">افتح الموقع في Safari</span></li>
+      <li><div class="step-num" style="background:#64748b;">2</div><span id="ios-step2">اضغط زر المشاركة ⎋ في أسفل الشاشة</span></li>
+      <li><div class="step-num" style="background:#64748b;">3</div><span id="ios-step3">اختار "Add to Home Screen"</span></li>
+      <li><div class="step-num" style="background:#64748b;">4</div><span id="ios-step4">اضغط "Add" وهيظهر الأيقونة على شاشتك ✅</span></li>
+    </ul>
+  </div>
+
+  <div class="install-banner" style="border-color:#15803d;">
+    <h3 style="color:#4ade80;">💡 تحويل لـ APK حقيقي</h3>
+    <p id="apk-info">لو عايز APK حقيقي تقدر تستخدم:</p>
+    <ul class="install-steps">
+      <li><div class="step-num" style="background:#15803d;">1</div><span>PWABuilder.com — موقع مجاني من Microsoft يحوّل أي PWA لـ APK</span></li>
+      <li><div class="step-num" style="background:#15803d;">2</div><span>Bubblewrap (Google) — tool تقني يعمل APK من PWA</span></li>
+      <li><div class="step-num" style="background:#15803d;">3</div><span>WebIntoApp.com — يحوّل HTML لـ APK بسهولة</span></li>
+    </ul>
+  </div>
+</div>
+
+<!-- MODAL: Add Exercise -->
+<div class="modal-overlay" id="modal-exercise">
+  <div class="modal">
+    <div class="modal-title" id="modal-ex-title">➕ إضافة تمرين جديد</div>
+    <div style="margin-bottom:10px;">
+      <div class="form-label" id="lbl-ex-name">اسم التمرين</div>
+      <input type="text" id="ex-name" placeholder="مثال: بنش برس">
+    </div>
+    <div style="margin-bottom:10px;">
+      <div class="form-label" id="lbl-ex-muscle">العضلة المستهدفة</div>
+      <select id="ex-muscle">
+        <option value="chest" data-ar="صدر" data-en="Chest">صدر</option>
+        <option value="back" data-ar="ظهر" data-en="Back">ظهر</option>
+        <option value="shoulder" data-ar="أكتاف" data-en="Shoulders">أكتاف</option>
+        <option value="biceps" data-ar="بايسبس" data-en="Biceps">بايسبس</option>
+        <option value="triceps" data-ar="ترايسبس" data-en="Triceps">ترايسبس</option>
+        <option value="legs" data-ar="أرجل" data-en="Legs">أرجل</option>
+        <option value="abs" data-ar="بطن" data-en="Abs">بطن</option>
+        <option value="cardio" data-ar="كارديو" data-en="Cardio">كارديو</option>
+      </select>
+    </div>
+    <div style="margin-bottom:10px;">
+      <div class="form-label" id="lbl-ex-notes">ملاحظات (اختياري)</div>
+      <textarea id="ex-notes" rows="2" placeholder="أي تفاصيل..."></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="closeModal('modal-exercise')" id="btn-cancel-ex">إلغاء</button>
+      <button class="btn btn-red" onclick="saveExercise()" id="btn-save-ex">حفظ</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Add Food -->
+<div class="modal-overlay" id="modal-food">
+  <div class="modal">
+    <div class="modal-title" id="modal-food-title">🍽️ إضافة وجبة</div>
+
+    <!-- Food search from database -->
+    <div style="margin-bottom:10px;">
+      <div class="form-label" id="lbl-food-search">ابحث في قاعدة البيانات</div>
+      <div class="food-search-wrap">
+        <input type="text" id="food-db-search" placeholder="رز، فراخ، موز..." oninput="searchFoodDB()" autocomplete="off">
+        <div class="food-search-results" id="food-db-results"></div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="form-label" style="margin-bottom:8px;" id="lbl-or-manual">أو أدخل يدوياً</div>
+
+    <div style="margin-bottom:10px;">
+      <div class="form-label" id="lbl-food-name">اسم الأكل</div>
+      <input type="text" id="food-name" placeholder="مثال: صدر فراخ مشوي">
+    </div>
+    <div class="form-row">
+      <div>
+        <div class="form-label" id="lbl-food-grams">الكمية (جرام)</div>
+        <input type="number" id="food-grams" placeholder="100" min="1" value="100" oninput="autoCalcFood()">
+      </div>
+      <div>
+        <div class="form-label" id="lbl-food-cals">السعرات</div>
+        <input type="number" id="food-cals" placeholder="0" min="0">
+      </div>
+    </div>
+    <div class="form-row">
+      <div>
+        <div class="form-label" id="lbl-food-protein">بروتين (جم)</div>
+        <input type="number" id="food-protein" placeholder="0" min="0" step="0.1">
+      </div>
+      <div>
+        <div class="form-label" id="lbl-food-carbs">كارب (جم)</div>
+        <input type="number" id="food-carbs" placeholder="0" min="0" step="0.1">
+      </div>
+      <div>
+        <div class="form-label" id="lbl-food-fat">دهون (جم)</div>
+        <input type="number" id="food-fat" placeholder="0" min="0" step="0.1">
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="closeModal('modal-food')" id="btn-cancel-food">إلغاء</button>
+      <button class="btn btn-red" onclick="saveFood()" id="btn-save-food">إضافة</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ======================= FOOD DATABASE (per 100g) =======================
+const FOOD_DB = [
+  { name_ar: 'رز مطبوخ', name_en: 'Cooked Rice', cal: 130, protein: 2.7, carbs: 28, fat: 0.3, emoji: '🍚' },
+  { name_ar: 'رز بسمتي', name_en: 'Basmati Rice', cal: 121, protein: 2.7, carbs: 25.2, fat: 0.4, emoji: '🍚' },
+  { name_ar: 'صدر فراخ مشوي', name_en: 'Grilled Chicken Breast', cal: 165, protein: 31, carbs: 0, fat: 3.6, emoji: '🍗' },
+  { name_ar: 'فراخ مقلية', name_en: 'Fried Chicken', cal: 260, protein: 24, carbs: 8, fat: 15, emoji: '🍗' },
+  { name_ar: 'بيض مسلوق', name_en: 'Boiled Egg', cal: 155, protein: 13, carbs: 1.1, fat: 11, emoji: '🥚' },
+  { name_ar: 'بيض مقلي', name_en: 'Fried Egg', cal: 196, protein: 13.6, carbs: 0.4, fat: 15, emoji: '🍳' },
+  { name_ar: 'لحمة بقري مفروم', name_en: 'Ground Beef (80%)', cal: 254, protein: 17, carbs: 0, fat: 20, emoji: '🥩' },
+  { name_ar: 'تونة معلبة', name_en: 'Canned Tuna', cal: 116, protein: 25.5, carbs: 0, fat: 1, emoji: '🐟' },
+  { name_ar: 'سمك فيليه مشوي', name_en: 'Grilled Fish Fillet', cal: 128, protein: 24, carbs: 0, fat: 3, emoji: '🐟' },
+  { name_ar: 'خبز بلدي', name_en: 'Pita Bread', cal: 275, protein: 9, carbs: 56, fat: 1, emoji: '🫓' },
+  { name_ar: 'خبز توست', name_en: 'White Toast', cal: 265, protein: 9, carbs: 51, fat: 3.2, emoji: '🍞' },
+  { name_ar: 'عيش أسمر', name_en: 'Brown Bread', cal: 247, protein: 13, carbs: 41, fat: 4.2, emoji: '🍞' },
+  { name_ar: 'بطاطس مسلوقة', name_en: 'Boiled Potato', cal: 87, protein: 1.9, carbs: 20, fat: 0.1, emoji: '🥔' },
+  { name_ar: 'بطاطس مقلية', name_en: 'French Fries', cal: 312, protein: 3.4, carbs: 41, fat: 15, emoji: '🍟' },
+  { name_ar: 'معكرونة مطبوخة', name_en: 'Cooked Pasta', cal: 158, protein: 5.8, carbs: 31, fat: 0.9, emoji: '🍝' },
+  { name_ar: 'موز', name_en: 'Banana', cal: 89, protein: 1.1, carbs: 23, fat: 0.3, emoji: '🍌' },
+  { name_ar: 'تفاح', name_en: 'Apple', cal: 52, protein: 0.3, carbs: 14, fat: 0.2, emoji: '🍎' },
+  { name_ar: 'برتقال', name_en: 'Orange', cal: 47, protein: 0.9, carbs: 12, fat: 0.1, emoji: '🍊' },
+  { name_ar: 'عنب', name_en: 'Grapes', cal: 67, protein: 0.6, carbs: 17, fat: 0.4, emoji: '🍇' },
+  { name_ar: 'مانجو', name_en: 'Mango', cal: 60, protein: 0.8, carbs: 15, fat: 0.4, emoji: '🥭' },
+  { name_ar: 'لبن كامل الدسم', name_en: 'Whole Milk', cal: 61, protein: 3.2, carbs: 4.8, fat: 3.3, emoji: '🥛' },
+  { name_ar: 'لبن خالي الدسم', name_en: 'Skim Milk', cal: 34, protein: 3.4, carbs: 5, fat: 0.1, emoji: '🥛' },
+  { name_ar: 'زبادي طبيعي', name_en: 'Plain Yogurt', cal: 59, protein: 3.5, carbs: 4, fat: 3.3, emoji: '🫙' },
+  { name_ar: 'جبن قريش', name_en: 'Cottage Cheese', cal: 98, protein: 11, carbs: 3.4, fat: 4.3, emoji: '🧀' },
+  { name_ar: 'جبن رومي', name_en: 'Rumi Cheese', cal: 380, protein: 25, carbs: 1, fat: 31, emoji: '🧀' },
+  { name_ar: 'عدس مطبوخ', name_en: 'Cooked Lentils', cal: 116, protein: 9, carbs: 20, fat: 0.4, emoji: '🫘' },
+  { name_ar: 'فاصوليا', name_en: 'Kidney Beans', cal: 127, protein: 8.7, carbs: 22.8, fat: 0.5, emoji: '🫘' },
+  { name_ar: 'حمص مسلوق', name_en: 'Cooked Chickpeas', cal: 164, protein: 8.9, carbs: 27, fat: 2.6, emoji: '🫘' },
+  { name_ar: 'بروتين واي', name_en: 'Whey Protein', cal: 400, protein: 80, carbs: 8, fat: 5, emoji: '💪' },
+  { name_ar: 'شوفان', name_en: 'Oats', cal: 389, protein: 17, carbs: 66, fat: 7, emoji: '🥣' },
+  { name_ar: 'مكرونة بالصوص', name_en: 'Pasta with Sauce', cal: 200, protein: 7, carbs: 35, fat: 5, emoji: '🍝' },
+  { name_ar: 'فول مدمس', name_en: 'Foul Medames', cal: 110, protein: 7, carbs: 17, fat: 1.5, emoji: '🫘' },
+  { name_ar: 'طعمية/فلافل', name_en: 'Falafel', cal: 333, protein: 13, carbs: 32, fat: 18, emoji: '🟡' },
+  { name_ar: 'كشري', name_en: 'Koshari', cal: 175, protein: 6, carbs: 33, fat: 2, emoji: '🍛' },
+  { name_ar: 'سلاطة خضرا', name_en: 'Green Salad', cal: 20, protein: 1.5, carbs: 3.5, fat: 0.2, emoji: '🥗' },
+  { name_ar: 'زيت زيتون', name_en: 'Olive Oil', cal: 884, protein: 0, carbs: 0, fat: 100, emoji: '🫒' },
+  { name_ar: 'بيبسي/كولا', name_en: 'Soda/Cola', cal: 42, protein: 0, carbs: 10.6, fat: 0, emoji: '🥤' },
+  { name_ar: 'عصير برتقال طبيعي', name_en: 'Fresh OJ', cal: 45, protein: 0.7, carbs: 10, fat: 0.2, emoji: '🍊' },
+  { name_ar: 'مكسرات مشكلة', name_en: 'Mixed Nuts', cal: 607, protein: 20, carbs: 21, fat: 54, emoji: '🥜' },
+  { name_ar: 'لوز', name_en: 'Almonds', cal: 579, protein: 21, carbs: 22, fat: 50, emoji: '🥜' },
+];
+
+// ======================= MUSCLE META =======================
+const MUSCLE_META = {
+  chest:    { ar: 'صدر',     en: 'Chest',     cls: 'mt-chest' },
+  back:     { ar: 'ظهر',     en: 'Back',      cls: 'mt-back' },
+  shoulder: { ar: 'أكتاف',  en: 'Shoulders', cls: 'mt-shoulder' },
+  biceps:   { ar: 'بايسبس', en: 'Biceps',    cls: 'mt-biceps' },
+  triceps:  { ar: 'ترايسبس',en: 'Triceps',   cls: 'mt-triceps' },
+  legs:     { ar: 'أرجل',   en: 'Legs',      cls: 'mt-legs' },
+  abs:      { ar: 'بطن',    en: 'Abs',       cls: 'mt-abs' },
+  cardio:   { ar: 'كارديو', en: 'Cardio',    cls: 'mt-cardio' },
+};
+
+// ======================= LANGUAGE =======================
+let lang = localStorage.getItem('sa3doon_lang') || 'ar';
+let calcTdee = 0;
+
+const TRANSLATIONS = {
+  ar: {
+    'hero-sub': 'سجّل، تابع، تطور 💪',
+    'lbl-last-session': 'آخر جلسة',
+    'lbl-no-sessions': 'مفيش جلسات لسه',
+    'btn-start-session': '+ ابدأ جلسة جديدة',
+    'lbl-exercise-lib': 'مكتبة التمارين',
+    'btn-add-ex': '+ إضافة',
+    'exercise-search': 'ابحث عن تمرين...',
+    'lbl-today-session': 'جلسة اليوم',
+    'lbl-add-to-session': '➕ إضافة تمرين للجلسة',
+    'lbl-choose-ex': 'اختر تمرين',
+    'lbl-sets': 'عدد السيتات',
+    'lbl-reps': 'عدد الرابس',
+    'lbl-weight-kg': 'الوزن (كجم)',
+    'btn-add-log': 'أضف للجلسة',
+    'btn-save-session': '💾 حفظ الجلسة',
+    'lbl-nutrition': 'النظام الغذائي',
+    'btn-add-food': '+ أكل',
+    'lbl-today-cals': '🔥 سعرات اليوم',
+    'lbl-of': 'من ',
+    'lbl-remain': 'متبقي: ',
+    'lbl-macros': '📊 الماكروز',
+    'lbl-protein': 'بروتين',
+    'lbl-carbs': 'كارب',
+    'lbl-fat': 'دهون',
+    'lbl-cal-goal-card': '🎯 تحديد الهدف',
+    'lbl-cal-goal-input': 'هدف السعرات',
+    'btn-update-goal': 'تحديث الهدف',
+    'lbl-today-food': 'ما أكلته اليوم',
+    'lbl-no-food': 'مفيش أكل مسجل',
+    'lbl-cal-calc': '🔥 حاسبة السعرات الحرارية',
+    'lbl-your-info': '📋 بياناتك',
+    'lbl-calc-age': 'العمر',
+    'lbl-calc-gender': 'الجنس',
+    'lbl-calc-height': 'الطول (سم)',
+    'lbl-calc-weight': 'الوزن (كجم)',
+    'lbl-calc-activity': 'مستوى النشاط',
+    'lbl-calc-goal': 'هدفك',
+    'btn-calc': 'احسب السعرات 🔥',
+    'lbl-bmr-result': 'معدل الأيض الأساسي (BMR)',
+    'lbl-tdee-result': 'إجمالي السعرات اليومية (TDEE)',
+    'lbl-kcal-day': 'سعرة حرارية / يوم',
+    'lbl-lose': 'خسارة وزن',
+    'lbl-maintain': 'ثبات الوزن',
+    'lbl-gain': 'زيادة وزن',
+    'lbl-macro-split': '📊 توزيع الماكروز الموصى به',
+    'lbl-m-protein': 'بروتين (جم)',
+    'lbl-m-carbs': 'كارب (جم)',
+    'lbl-m-fat': 'دهون (جم)',
+    'btn-apply-goal': '✅ تطبيق على هدف التغذية',
+    'lbl-history-title': 'السجل والتاريخ',
+    'lbl-h-sessions': 'جلسة',
+    'lbl-h-exercises': 'تمرين',
+    'lbl-h-maxweight': 'أعلى وزن',
+    'lbl-no-history': 'مفيش سجل لسه',
+    'lbl-install-title': '📲 تثبيت التطبيق',
+    'btn-pwa-install': '📲 تثبيت التطبيق الآن',
+    'modal-ex-title': '➕ إضافة تمرين جديد',
+    'lbl-ex-name': 'اسم التمرين',
+    'lbl-ex-muscle': 'العضلة المستهدفة',
+    'lbl-ex-notes': 'ملاحظات (اختياري)',
+    'btn-cancel-ex': 'إلغاء',
+    'btn-save-ex': 'حفظ',
+    'modal-food-title': '🍽️ إضافة وجبة',
+    'lbl-food-search': 'ابحث في قاعدة البيانات',
+    'lbl-or-manual': 'أو أدخل يدوياً',
+    'lbl-food-name': 'اسم الأكل',
+    'lbl-food-grams': 'الكمية (جرام)',
+    'lbl-food-cals': 'السعرات',
+    'lbl-food-protein': 'بروتين (جم)',
+    'lbl-food-carbs': 'كارب (جم)',
+    'lbl-food-fat': 'دهون (جم)',
+    'btn-cancel-food': 'إلغاء',
+    'btn-save-food': 'إضافة',
+    'android-step1': 'افتح الموقع في Chrome على الموبايل',
+    'android-step2': 'اضغط على النقاط الثلاث ⋮ في الكوشة',
+    'android-step3': 'اختار "إضافة إلى الشاشة الرئيسية"',
+    'android-step4': 'التطبيق هيتنزل على شاشتك زي أي APK تمام! ✅',
+    'ios-step1': 'افتح الموقع في Safari',
+    'ios-step2': 'اضغط زر المشاركة ⎋ في أسفل الشاشة',
+    'ios-step3': 'اختار "Add to Home Screen"',
+    'ios-step4': 'اضغط "Add" وهيظهر الأيقونة على شاشتك ✅',
+    'apk-info': 'لو عايز APK حقيقي تقدر تستخدم:',
+  },
+  en: {
+    'hero-sub': 'Track, Train, Progress 💪',
+    'lbl-last-session': 'Last Session',
+    'lbl-no-sessions': 'No sessions yet',
+    'btn-start-session': '+ Start New Session',
+    'lbl-exercise-lib': 'Exercise Library',
+    'btn-add-ex': '+ Add',
+    'exercise-search': 'Search exercise...',
+    'lbl-today-session': "Today's Session",
+    'lbl-add-to-session': '➕ Add Exercise to Session',
+    'lbl-choose-ex': 'Choose Exercise',
+    'lbl-sets': 'Sets',
+    'lbl-reps': 'Reps',
+    'lbl-weight-kg': 'Weight (kg)',
+    'btn-add-log': 'Add to Session',
+    'btn-save-session': '💾 Save Session',
+    'lbl-nutrition': 'Nutrition',
+    'btn-add-food': '+ Food',
+    'lbl-today-cals': '🔥 Today Calories',
+    'lbl-of': 'of ',
+    'lbl-remain': 'Remaining: ',
+    'lbl-macros': '📊 Macros',
+    'lbl-protein': 'Protein',
+    'lbl-carbs': 'Carbs',
+    'lbl-fat': 'Fat',
+    'lbl-cal-goal-card': '🎯 Set Goal',
+    'lbl-cal-goal-input': 'Calorie Goal',
+    'btn-update-goal': 'Update Goal',
+    'lbl-today-food': "Today's Food",
+    'lbl-no-food': 'No food logged today',
+    'lbl-cal-calc': '🔥 Calorie Calculator',
+    'lbl-your-info': '📋 Your Info',
+    'lbl-calc-age': 'Age',
+    'lbl-calc-gender': 'Gender',
+    'lbl-calc-height': 'Height (cm)',
+    'lbl-calc-weight': 'Weight (kg)',
+    'lbl-calc-activity': 'Activity Level',
+    'lbl-calc-goal': 'Your Goal',
+    'btn-calc': 'Calculate Calories 🔥',
+    'lbl-bmr-result': 'Basal Metabolic Rate (BMR)',
+    'lbl-tdee-result': 'Total Daily Energy Expenditure (TDEE)',
+    'lbl-kcal-day': 'kcal / day',
+    'lbl-lose': 'Lose Weight',
+    'lbl-maintain': 'Maintain',
+    'lbl-gain': 'Gain Weight',
+    'lbl-macro-split': '📊 Recommended Macro Split',
+    'lbl-m-protein': 'Protein (g)',
+    'lbl-m-carbs': 'Carbs (g)',
+    'lbl-m-fat': 'Fat (g)',
+    'btn-apply-goal': '✅ Apply to Nutrition Goal',
+    'lbl-history-title': 'History & Records',
+    'lbl-h-sessions': 'Sessions',
+    'lbl-h-exercises': 'Exercises',
+    'lbl-h-maxweight': 'Max Weight',
+    'lbl-no-history': 'No history yet',
+    'lbl-install-title': '📲 Install App',
+    'btn-pwa-install': '📲 Install App Now',
+    'modal-ex-title': '➕ Add New Exercise',
+    'lbl-ex-name': 'Exercise Name',
+    'lbl-ex-muscle': 'Target Muscle',
+    'lbl-ex-notes': 'Notes (optional)',
+    'btn-cancel-ex': 'Cancel',
+    'btn-save-ex': 'Save',
+    'modal-food-title': '🍽️ Add Meal',
+    'lbl-food-search': 'Search Food Database',
+    'lbl-or-manual': 'Or enter manually',
+    'lbl-food-name': 'Food Name',
+    'lbl-food-grams': 'Amount (grams)',
+    'lbl-food-cals': 'Calories',
+    'lbl-food-protein': 'Protein (g)',
+    'lbl-food-carbs': 'Carbs (g)',
+    'lbl-food-fat': 'Fat (g)',
+    'btn-cancel-food': 'Cancel',
+    'btn-save-food': 'Add',
+    'android-step1': 'Open the site in Chrome on your phone',
+    'android-step2': 'Tap the three dots ⋮ menu',
+    'android-step3': 'Select "Add to Home Screen"',
+    'android-step4': 'The app installs like an APK! ✅',
+    'ios-step1': 'Open the site in Safari',
+    'ios-step2': 'Tap the Share button ⎋ at the bottom',
+    'ios-step3': 'Select "Add to Home Screen"',
+    'ios-step4': 'Tap "Add" and the icon appears on your screen ✅',
+    'apk-info': 'For a real APK file, you can use:',
+  }
+};
+
+function toggleLang() {
+  lang = lang === 'ar' ? 'en' : 'ar';
+  localStorage.setItem('sa3doon_lang', lang);
+  applyLang();
+  renderAll();
+}
+
+function t(key) {
+  return TRANSLATIONS[lang][key] || TRANSLATIONS['ar'][key] || key;
+}
+
+function muscleName(key) {
+  const m = MUSCLE_META[key];
+  if (!m) return key;
+  return lang === 'ar' ? m.ar : m.en;
+}
+
+function muscleClass(key) {
+  return MUSCLE_META[key]?.cls || 'mt-other';
+}
+
+function applyLang() {
+  const root = document.getElementById('html-root');
+  root.setAttribute('lang', lang);
+  root.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+  document.getElementById('lang-toggle').textContent = lang === 'ar' ? 'EN' : 'عربي';
+
+  // translate all labeled elements
+  Object.keys(TRANSLATIONS[lang]).forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = TRANSLATIONS[lang][id];
+  });
+
+  // tabs
+  document.querySelectorAll('.tab').forEach(tab => {
+    const key = lang === 'ar' ? 'data-ar' : 'data-en';
+    if (tab.getAttribute(key)) tab.textContent = tab.getAttribute(key);
+  });
+
+  // select options
+  document.querySelectorAll('select option[data-ar]').forEach(opt => {
+    opt.textContent = lang === 'ar' ? opt.getAttribute('data-ar') : opt.getAttribute('data-en');
+  });
+
+  // placeholders
+  const exSearch = document.getElementById('exercise-search');
+  if (exSearch) exSearch.placeholder = lang === 'ar' ? 'ابحث عن تمرين...' : 'Search exercise...';
+  const foodSearch = document.getElementById('food-db-search');
+  if (foodSearch) foodSearch.placeholder = lang === 'ar' ? 'رز، فراخ، موز...' : 'Rice, chicken, banana...';
+
+  // lbl-of needs to keep span
+  const lblOf = document.getElementById('lbl-of');
+  if (lblOf) {
+    const spanId = lang === 'ar' ? 'من ' : 'of ';
+    lblOf.innerHTML = spanId + '<span id="cal-goal">' + (data.calGoal || 2000) + '</span>';
+  }
+}
+
+// ======================= DATA =======================
+let data = JSON.parse(localStorage.getItem('sa3doon_v2') || JSON.stringify({
+  exercises: [
+    { id: 1, name: 'بنش برس / Bench Press', muscle: 'chest', notes: '' },
+    { id: 2, name: 'سكوات / Squat', muscle: 'legs', notes: '' },
+    { id: 3, name: 'ديدليفت / Deadlift', muscle: 'back', notes: '' },
+    { id: 4, name: 'عارضة علوية / Pull-up', muscle: 'back', notes: '' },
+    { id: 5, name: 'كيرل بايسبس / Bicep Curl', muscle: 'biceps', notes: '' },
+    { id: 6, name: 'تراي بوشداون / Tricep Pushdown', muscle: 'triceps', notes: '' },
+    { id: 7, name: 'ميلتري برس / Overhead Press', muscle: 'shoulder', notes: '' },
+    { id: 8, name: 'كرانشز / Crunches', muscle: 'abs', notes: '' },
+  ],
+  sessions: [],
+  foodLog: [],
+  calGoal: 2000,
+}));
+
+function save() { localStorage.setItem('sa3doon_v2', JSON.stringify(data)); }
+
+function today() { return new Date().toLocaleDateString(lang === 'ar' ? 'ar-EG' : 'en-US'); }
+function todayKey() { return new Date().toISOString().slice(0,10); }
+
+// ======================= TABS =======================
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  const pages = ['home','exercises','log','nutrition','calculator','history','install'];
+  const tabs = document.querySelectorAll('.tab');
+  const idx = pages.indexOf(name);
+  if (tabs[idx]) tabs[idx].classList.add('active');
+  if(name==='home') renderHome();
+  if(name==='exercises') renderExercises();
+  if(name==='log') renderLog();
+  if(name==='nutrition') renderNutrition();
+  if(name==='history') renderHistory();
+}
+
+// ======================= MODAL =======================
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal-overlay').forEach(m => {
+  m.addEventListener('click', e => { if(e.target===m) m.classList.remove('open'); });
+});
+
+// ======================= HOME =======================
+function renderHome() {
+  document.getElementById('stat-exercises').textContent = data.exercises.length;
+  document.getElementById('stat-sessions').textContent = data.sessions.length;
+  const todayFoods = data.foodLog.filter(f => f.date === todayKey());
+  const todayCals = todayFoods.reduce((s,f) => s+(f.cals||0), 0);
+  document.getElementById('stat-cals').textContent = Math.round(todayCals);
+  const el = document.getElementById('home-last-session');
+  if(data.sessions.length===0){
+    el.innerHTML=`<div class="empty"><div class="empty-icon">🏋️</div><div>${lang==='ar'?'مفيش جلسات لسه':'No sessions yet'}</div></div>`;
+    return;
+  }
+  const last = data.sessions[data.sessions.length-1];
+  let html = `<div class="session-block"><div class="session-date">📅 ${last.date}</div>`;
+  last.entries.forEach(e => {
+    const mc = MUSCLE_META[e.muscle];
+    html += `<div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid var(--border);">
+      <span style="font-weight:700;">${e.name}</span>
+      <span style="color:var(--muted);font-size:0.8rem;">${e.sets}×${e.reps} — <span style="color:var(--red);">${e.weight}kg</span></span>
+    </div>`;
+  });
+  html+='</div>';
+  el.innerHTML=html;
+}
+
+// ======================= EXERCISES =======================
+function openAddExercise() {
+  document.getElementById('ex-name').value='';
+  document.getElementById('ex-notes').value='';
+  openModal('modal-exercise');
+}
+
+function saveExercise() {
+  const name = document.getElementById('ex-name').value.trim();
+  if(!name) return alert(lang==='ar'?'اكتب اسم التمرين':'Enter exercise name');
+  data.exercises.push({ id: Date.now(), name, muscle: document.getElementById('ex-muscle').value, notes: document.getElementById('ex-notes').value.trim() });
+  save(); closeModal('modal-exercise'); renderExercises(); populateLogSelect();
+}
+
+function deleteExercise(id) {
+  if(!confirm(lang==='ar'?'تمسح التمرين ده؟':'Delete this exercise?')) return;
+  data.exercises = data.exercises.filter(e=>e.id!==id);
+  save(); renderExercises(); populateLogSelect();
+}
+
+function renderExercises() {
+  const q = (document.getElementById('exercise-search')?.value||'').toLowerCase();
+  const m = document.getElementById('muscle-filter')?.value||'';
+  const list = document.getElementById('exercises-list');
+  const filtered = data.exercises.filter(e => (!q || e.name.toLowerCase().includes(q)) && (!m || e.muscle===m));
+  if(filtered.length===0){
+    list.innerHTML=`<div class="empty"><div class="empty-icon">🏋️</div><div>${lang==='ar'?'مفيش تمارين':'No exercises found'}</div></div>`;
+    return;
+  }
+  list.innerHTML = filtered.map(e => `
+    <div class="exercise-item" data-muscle="${e.muscle}">
+      <div class="exercise-header">
+        <div>
+          <div class="exercise-name">${e.name}</div>
+          <div class="muscle-tag ${muscleClass(e.muscle)}">${muscleName(e.muscle)}</div>
+          ${e.notes?`<div class="exercise-meta" style="margin-top:4px;">${e.notes}</div>`:''}
+        </div>
+        <button class="btn btn-danger" onclick="deleteExercise(${e.id})">${lang==='ar'?'حذف':'Del'}</button>
+      </div>
+      ${getExerciseHistory(e.name)}
+    </div>
+  `).join('');
+}
+
+function getExerciseHistory(name) {
+  const logs = [];
+  data.sessions.forEach(s => s.entries.filter(e=>e.name===name).forEach(e=>logs.push({date:s.date,...e})));
+  if(logs.length===0) return `<div style="font-size:0.72rem;color:var(--muted);">${lang==='ar'?'لا يوجد سجل':'No history'}</div>`;
+  return `<div style="margin-top:8px;font-size:0.75rem;color:var(--muted);">${logs.slice(-3).reverse().map(l=>`<span style="margin-inline-end:8px;">📅${l.date}: <strong style="color:var(--text);">${l.weight}kg</strong> ${l.sets}×${l.reps}</span>`).join('')}</div>`;
+}
+
+// ======================= LOG =======================
+let todayEntries = [];
+
+function populateLogSelect() {
+  const sel = document.getElementById('log-exercise-select');
+  if(!sel) return;
+  const ph = lang==='ar'?'-- اختر --':'-- Choose --';
+  sel.innerHTML = `<option value="">${ph}</option>` + data.exercises.map(e=>`<option value="${e.name}">${e.name} (${muscleName(e.muscle)})</option>`).join('');
+}
+
+function addLogEntry() {
+  const name = document.getElementById('log-exercise-select').value;
+  if(!name) return alert(lang==='ar'?'اختر تمرين':'Choose an exercise');
+  const sets = parseInt(document.getElementById('log-sets').value)||3;
+  const reps = parseInt(document.getElementById('log-reps').value)||10;
+  const weight = parseFloat(document.getElementById('log-weight').value)||0;
+  todayEntries.push({name, sets, reps, weight});
+  renderLog();
+}
+
+function removeLogEntry(i) { todayEntries.splice(i,1); renderLog(); }
+
+function saveSession() {
+  if(todayEntries.length===0) return;
+  data.sessions.push({date:today(), entries:[...todayEntries]});
+  todayEntries=[];
+  save(); renderLog(); renderHome();
+}
+
+function renderLog() {
+  document.getElementById('log-date').textContent = today();
+  populateLogSelect();
+  const list = document.getElementById('today-log-list');
+  const saveBtn = document.getElementById('log-save-btn');
+  if(todayEntries.length===0){
+    list.innerHTML=`<div class="empty" style="padding:20px 0;"><div class="empty-icon">📋</div><div>${lang==='ar'?'أضف تمارين للجلسة':'Add exercises to session'}</div></div>`;
+    saveBtn.style.display='none'; return;
+  }
+  saveBtn.style.display='block';
+  list.innerHTML = todayEntries.map((e,i)=>`
+    <div class="exercise-item">
+      <div class="exercise-header">
+        <div>
+          <div class="exercise-name">${e.name}</div>
+          <div class="exercise-meta">${e.sets} ${lang==='ar'?'سيت':'sets'} × ${e.reps} ${lang==='ar'?'رابس':'reps'} — <span style="color:var(--red);font-weight:700;">${e.weight} kg</span></div>
+        </div>
+        <button class="btn btn-danger" onclick="removeLogEntry(${i})">${lang==='ar'?'حذف':'Del'}</button>
+      </div>
+      <div class="sets-grid">${Array.from({length:e.sets},(_,si)=>`<div class="set-box"><div class="set-num">${lang==='ar'?'ست':'Set'} ${si+1}</div><div class="set-val">${e.reps}×${e.weight}kg</div></div>`).join('')}</div>
+    </div>
+  `).join('');
+}
+
+// ======================= FOOD DATABASE SEARCH =======================
+let selectedFoodBase = null;
+
+function searchFoodDB() {
+  const q = document.getElementById('food-db-search').value.toLowerCase().trim();
+  const resultsEl = document.getElementById('food-db-results');
+  if(!q){ resultsEl.classList.remove('open'); return; }
+  const nameKey = lang==='ar'?'name_ar':'name_en';
+  const results = FOOD_DB.filter(f => f[nameKey].toLowerCase().includes(q) || f.name_ar.toLowerCase().includes(q) || f.name_en.toLowerCase().includes(q));
+  if(results.length===0){ resultsEl.classList.remove('open'); return; }
+  resultsEl.innerHTML = results.slice(0,10).map((f,i)=>`
+    <div class="food-search-result-item" onclick="selectFoodFromDB(${FOOD_DB.indexOf(f)})">
+      <span>${f.emoji} ${lang==='ar'?f.name_ar:f.name_en}</span>
+      <span style="color:var(--red);font-size:0.72rem;">${f.cal} kcal/100g</span>
+    </div>
+  `).join('');
+  resultsEl.classList.add('open');
+}
+
+function selectFoodFromDB(idx) {
+  selectedFoodBase = FOOD_DB[idx];
+  const nameKey = lang==='ar'?'name_ar':'name_en';
+  document.getElementById('food-name').value = selectedFoodBase[nameKey];
+  document.getElementById('food-grams').value = 100;
+  document.getElementById('food-cals').value = selectedFoodBase.cal;
+  document.getElementById('food-protein').value = selectedFoodBase.protein;
+  document.getElementById('food-carbs').value = selectedFoodBase.carbs;
+  document.getElementById('food-fat').value = selectedFoodBase.fat;
+  document.getElementById('food-db-search').value = lang==='ar'?selectedFoodBase.name_ar:selectedFoodBase.name_en;
+  document.getElementById('food-db-results').classList.remove('open');
+}
+
+function autoCalcFood() {
+  if(!selectedFoodBase) return;
+  const g = parseFloat(document.getElementById('food-grams').value)||100;
+  const ratio = g/100;
+  document.getElementById('food-cals').value = +(selectedFoodBase.cal*ratio).toFixed(1);
+  document.getElementById('food-protein').value = +(selectedFoodBase.protein*ratio).toFixed(1);
+  document.getElementById('food-carbs').value = +(selectedFoodBase.carbs*ratio).toFixed(1);
+  document.getElementById('food-fat').value = +(selectedFoodBase.fat*ratio).toFixed(1);
+}
+
+// ======================= NUTRITION =======================
+function openAddFood() {
+  ['food-name','food-cals','food-protein','food-carbs','food-fat'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('food-grams').value=100;
+  document.getElementById('food-db-search').value='';
+  document.getElementById('food-db-results').classList.remove('open');
+  selectedFoodBase=null;
+  openModal('modal-food');
+}
+
+function saveFood() {
+  const name = document.getElementById('food-name').value.trim();
+  if(!name) return alert(lang==='ar'?'اكتب اسم الأكل':'Enter food name');
+  const item = {
+    id: Date.now(), date: todayKey(), name,
+    grams: parseFloat(document.getElementById('food-grams').value)||100,
+    cals: parseFloat(document.getElementById('food-cals').value)||0,
+    protein: parseFloat(document.getElementById('food-protein').value)||0,
+    carbs: parseFloat(document.getElementById('food-carbs').value)||0,
+    fat: parseFloat(document.getElementById('food-fat').value)||0,
+  };
+  data.foodLog.push(item); save(); closeModal('modal-food'); renderNutrition();
+}
+
+function deleteFood(id) { data.foodLog=data.foodLog.filter(f=>f.id!==id); save(); renderNutrition(); }
+
+function saveCalGoal() {
+  const g=parseInt(document.getElementById('cal-goal-input').value)||2000;
+  data.calGoal=g; save(); renderNutrition();
+}
+
+function renderNutrition() {
+  const goal=data.calGoal||2000;
+  document.getElementById('cal-goal-input').value=goal;
+  const todayFoods=data.foodLog.filter(f=>f.date===todayKey());
+  const totals=todayFoods.reduce((s,f)=>({cals:s.cals+f.cals,protein:s.protein+f.protein,carbs:s.carbs+f.carbs,fat:s.fat+f.fat}),{cals:0,protein:0,carbs:0,fat:0});
+  document.getElementById('cal-consumed').textContent=Math.round(totals.cals);
+
+  // update cal-goal span inside lbl-of
+  const calGoalSpan = document.getElementById('cal-goal');
+  if(calGoalSpan) calGoalSpan.textContent=goal;
+
+  document.getElementById('cal-remain').textContent=Math.max(0,goal-Math.round(totals.cals));
+  const circ=339.3;
+  const pct=Math.min(totals.cals/goal,1);
+  document.getElementById('cal-circle').style.strokeDashoffset=circ*(1-pct);
+  const total=Math.max(totals.protein+totals.carbs+totals.fat,1);
+  document.getElementById('macro-p').textContent=totals.protein.toFixed(1)+' g';
+  document.getElementById('macro-c').textContent=totals.carbs.toFixed(1)+' g';
+  document.getElementById('macro-f').textContent=totals.fat.toFixed(1)+' g';
+  document.getElementById('bar-p').style.width=(totals.protein/total*100)+'%';
+  document.getElementById('bar-c').style.width=(totals.carbs/total*100)+'%';
+  document.getElementById('bar-f').style.width=(totals.fat/total*100)+'%';
+  const list=document.getElementById('food-log-list');
+  if(todayFoods.length===0){
+    list.innerHTML=`<div class="empty"><div class="empty-icon">🍽️</div><div>${lang==='ar'?'مفيش أكل مسجل':'No food logged today'}</div></div>`;
+    return;
+  }
+  list.innerHTML=todayFoods.map(f=>`
+    <div class="food-item">
+      <div>
+        <div class="food-name">${f.name}</div>
+        <div class="food-macros">${f.grams}g | P:${f.protein}g C:${f.carbs}g F:${f.fat}g</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <div class="food-cals">${Math.round(f.cals)} kcal</div>
+        <button class="btn btn-danger" style="padding:4px 8px;" onclick="deleteFood(${f.id})">✕</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ======================= CALORIE CALCULATOR =======================
+function calculateCalories() {
+  const age=parseFloat(document.getElementById('calc-age').value);
+  const gender=document.getElementById('calc-gender').value;
+  const height=parseFloat(document.getElementById('calc-height').value);
+  const weight=parseFloat(document.getElementById('calc-weight').value);
+  const activity=parseFloat(document.getElementById('calc-activity').value);
+  const goalType=document.getElementById('calc-goal-type').value;
+
+  if(!age||!height||!weight){ alert(lang==='ar'?'أدخل كل البيانات':'Fill all fields'); return; }
+
+  // Mifflin-St Jeor Equation (most accurate global standard)
+  let bmr;
+  if(gender==='male') bmr = 10*weight + 6.25*height - 5*age + 5;
+  else bmr = 10*weight + 6.25*height - 5*age - 161;
+
+  const tdee = Math.round(bmr * activity);
+  calcTdee = tdee;
+  const lose = Math.round(tdee - 500);
+  const gain = Math.round(tdee + 400);
+  let target = goalType==='lose'?lose : goalType==='gain'?gain:tdee;
+
+  document.getElementById('res-bmr').textContent=Math.round(bmr);
+  document.getElementById('res-tdee').textContent=tdee;
+  document.getElementById('res-lose').textContent=lose;
+  document.getElementById('res-maintain').textContent=tdee;
+  document.getElementById('res-gain').textContent=gain;
+
+  // Macros: protein 30%, carbs 40%, fat 30%
+  const mProtein=Math.round(target*0.30/4);
+  const mCarbs=Math.round(target*0.40/4);
+  const mFat=Math.round(target*0.30/9);
+  document.getElementById('res-m-protein').textContent=mProtein+'g';
+  document.getElementById('res-m-carbs').textContent=mCarbs+'g';
+  document.getElementById('res-m-fat').textContent=mFat+'g';
+
+  document.getElementById('calc-result-section').style.display='block';
+}
+
+function applyCalToGoal() {
+  if(!calcTdee) return;
+  const goalType=document.getElementById('calc-goal-type').value;
+  let target = goalType==='lose'?calcTdee-500 : goalType==='gain'?calcTdee+400:calcTdee;
+  data.calGoal=Math.round(target); save(); renderNutrition();
+  alert(lang==='ar'?`✅ تم تطبيق هدف ${Math.round(target)} سعرة!`:`✅ Goal set to ${Math.round(target)} kcal!`);
+}
+
+// ======================= HISTORY =======================
+function renderHistory() {
+  document.getElementById('hist-total-sessions').textContent=data.sessions.length;
+  const allEntries=data.sessions.flatMap(s=>s.entries);
+  document.getElementById('hist-total-exercises').textContent=allEntries.length;
+  const maxW=allEntries.reduce((m,e)=>Math.max(m,e.weight||0),0);
+  document.getElementById('hist-max-weight').textContent=maxW;
+  const list=document.getElementById('history-list');
+  if(data.sessions.length===0){
+    list.innerHTML=`<div class="empty"><div class="empty-icon">📊</div><div>${lang==='ar'?'مفيش سجل لسه':'No history yet'}</div></div>`;
+    return;
+  }
+  list.innerHTML=[...data.sessions].reverse().map((s,si)=>`
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <div class="card-title" style="margin:0;">📅 ${s.date}</div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <span class="badge">${s.entries.length} ${lang==='ar'?'تمرين':'ex'}</span>
+          <button class="btn btn-danger" style="font-size:0.68rem;padding:4px 8px;" onclick="deleteSession(${data.sessions.length-1-si})">${lang==='ar'?'حذف':'Del'}</button>
+        </div>
+      </div>
+      ${s.entries.map(e=>`
+        <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);font-size:0.85rem;">
+          <span style="font-weight:700;">${e.name}</span>
+          <span style="color:var(--muted);">${e.sets}×${e.reps} — <strong style="color:var(--red);">${e.weight}kg</strong></span>
+        </div>
+      `).join('')}
+    </div>
+  `).join('');
+}
+
+function deleteSession(idx) {
+  if(!confirm(lang==='ar'?'تمسح الجلسة دي؟':'Delete this session?')) return;
+  data.sessions.splice(idx,1); save(); renderHistory(); renderHome();
+}
+
+// ======================= PWA INSTALL =======================
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  document.getElementById('pwa-install-prompt').style.display = 'block';
+});
+
+function installPWA() {
+  if(deferredPrompt){ deferredPrompt.prompt(); deferredPrompt=null; }
+}
+
+// ======================= RENDER ALL =======================
+function renderAll() {
+  renderHome(); renderExercises(); renderLog(); renderNutrition(); renderHistory();
+}
+
+// ======================= INIT =======================
+applyLang();
+renderHome();
+populateLogSelect();
+</script>
+</body>
+</html>
